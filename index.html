@@ -32,6 +32,50 @@
         url('image.jpg') no-repeat center center / cover;
     }
 
+    .atelier-banner {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-sizing: border-box;
+      min-height: 48px;
+      padding: 14px 20px;
+      background: rgba(0, 0, 0, 0.86);
+      border-bottom: 1px solid rgba(245, 245, 240, 0.17);
+      color: #e8e5de;
+      text-align: center;
+      text-decoration: none;
+      font-family: "Hoefler Text", "Baskerville", "Times New Roman", serif;
+      font-size: 11px;
+      letter-spacing: 2.4px;
+      line-height: 1.6;
+      text-transform: uppercase;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .atelier-banner:hover,
+    .atelier-banner:focus-visible {
+      background: #e8e5de;
+      color: #111;
+    }
+
+    .atelier-banner:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: -4px;
+    }
+
+    .atelier-banner .arrow {
+      flex: 0 0 auto;
+      font-family: sans-serif;
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
     .overlay {
       position: absolute;
       left: 50%;
@@ -112,6 +156,13 @@
     }
 
     @media (max-width: 768px) {
+      .atelier-banner {
+        font-size: 10px;
+        letter-spacing: 1.4px;
+        padding: 12px 16px;
+        gap: 8px;
+      }
+
       .overlay {
         bottom: 28px;
         gap: 18px;
@@ -138,12 +189,22 @@
         letter-spacing: 4px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .atelier-banner {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="background">
-    <div class="overlay">
+    <a class="atelier-banner" href="https://www.apothecaatelier.com/shop?utm_source=leonlouis.co&amp;utm_medium=referral&amp;utm_campaign=atelier_banner">
+      <span>Discover Leon Louis at Apotheca Atelier</span>
+      <span class="arrow" aria-hidden="true">&#8599;</span>
+    </a>
 
+    <div class="overlay">
       <form
         id="sib-form"
         class="signup-form"
@@ -163,18 +224,15 @@
         <input type="text" name="email_address_check" value="" class="input--hidden" />
         <input type="hidden" name="locale" value="en" />
         <input type="hidden" name="html_type" value="simple" />
-</form>
+      </form>
 
-<div id="success-message" style="display:none; color:rgba(245,245,240,0.8); font-family: 'Hoefler Text', serif; font-size:11px; letter-spacing:3px;">
-  Thank you
-</div>
+      <div id="success-message" style="display:none; color:rgba(245,245,240,0.8); font-family: 'Hoefler Text', serif; font-size:11px; letter-spacing:3px;">
+        Thank you
+      </div>
 
-<a href="mailto:leonlouisjoergensen@gmail.com" class="contact-link">Contact</a>
-
+      <a href="mailto:leonlouisjoergensen@gmail.com" class="contact-link">Contact</a>
     </div>
   </div>
-</div>
-</div>
 
 <script>
   const form = document.getElementById('sib-form');
